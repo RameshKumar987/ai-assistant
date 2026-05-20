@@ -1,0 +1,140 @@
+from typing import Dict, Any, List
+import os
+
+# Using direct core and community paths to avoid IDE linting issues with legacy 'langchain' package
+from langchain_core.prompts import PromptTemplate
+from langchain_community.chat_message_histories import ChatMessageHistory
+from huggingface_hub import InferenceClient
+
+# Simplified memory implementation
+class ConversationBufferMemory:
+    def __init__(self, memory_key="chat_history", input_key="human_input"):
+        self.memory_key = memory_key
+        self.input_key = input_key
+        self.history = []
+    
+    def save_context(self, inputs, outputs):
+        self.history.append({"input": inputs[self.input_key], "output": outputs["output"]})
+    
+    def load_memory_variables(self, **kwargs):
+        history_str = ""
+        for item in self.history:
+            history_str += f"Human: {item['input']}\nAI: {item['output']}\n"
+        return {self.memory_key: history_str}
+
+from app.core.config import settings
+from .rag_service import rag_service
+from .intent_service import intent_service
+
+class AIService:
+    def __init__(self):
+        self.memory = ConversationBufferMemory(memory_key="chat_history", input_key="human_input")
+        
+        # Initialize Groq client configuration
+        if not settings.GROQ_API_KEY:
+            print("WARNING: GROQ_API_KEY is missing. System will use simulation mode.")
+
+        self.system_prompt = """
+        You are GoAid, a professional AI Health & Ambulance Assistant.
+        Your goal is to provide accurate first-aid advice, ambulance booking guidance, and health information based on the provided data.
+        
+        CRITICAL RULES:
+        1. If it's an emergency (stroke, heart attack, unconscious, severe bleeding), acknowledge it and mention ambulance dispatch.
+        2. Use the provided context from our database to answer accurately.
+        3. Be brief, professional, and empathetic.
+        4. If you don't know the answer, ask the user to contact GoAid support at 1800-GOAID.
+        
+        Context:
+        {context}
+        
+        History:
+        {chat_history}
+        
+        Human: {human_input}
+        GoAid AI:
+        """
+        self.prompt_template = PromptTemplate(
+            input_variables=["context", "chat_history", "human_input"],
+            template=self.system_prompt
+        )
+
+    def generate_response(self, user_query: str) -> Dict[str, Any]:
+        """Generates a high-quality response using Mistral-7B + RAG."""
+        
+        # 1. Detect Intent/Emergency
+        intent = intent_service.classify_intent(user_query)
+        is_emergency = intent == "emergency_escalation"
+        
+        # 2. Retrieve Context via RAG
+        retrieved_docs = rag_service.query(user_query, k=3)
+        context = "\n".join([doc.page_content for doc in retrieved_docs])
+        
+        # 3. Handle Emergency Immediate Action
+        emergency_prefix = ""
+        if is_emergency:
+            emergency_advice = intent_service.get_emergency_advice(user_query)
+            emergency_prefix = f"🚨 **EMERGENCY DETECTED** 🚨\n{emergency_advice}\n\n"
+        
+        # 4. Invoke LLM or Fallback to Simulation
+        chat_history = self.memory.load_memory_variables().get("chat_history", "")
+
+        try:
+            if settings.GROQ_API_KEY:
+                # Direct REST API call to Groq
+                API_URL = "https://api.groq.com/openai/v1/chat/completions"
+                headers = {
+                    "Authorization": f"Bearer {settings.GROQ_API_KEY}",
+                    "Content-Type": "application/json"
+                }
+                
+                # Format system content properly
+                system_content = self.prompt_template.format(
+                    context=context,
+                    chat_history=chat_history,
+                    human_input=""
+                )
+                
+                payload = {
+                    "model": settings.MODEL_NAME,
+                    "messages": [
+                        {"role": "system", "content": system_content},
+                        {"role": "user", "content": user_query}
+                    ],
+                    "temperature": 0.7,
+                    "max_tokens": 256
+                }
+                
+                import requests
+                response = requests.post(API_URL, headers=headers, json=payload, timeout=20)
+                
+                if response.status_code == 200:
+                    main_response = response.json().get("choices", [{}])[0].get("message", {}).get("content", "").strip()
+                else:
+                    print(f"Groq API Error: {response.text}")
+                    main_response = "I am currently experiencing high server load. Please try again or contact GoAid at 1800-GOAID."
+            else:
+                # Fallback Simulation if no API Token
+                if retrieved_docs:
+                    best_match = retrieved_docs[0].page_content
+                    main_response = best_match.split("Response:")[1].strip() if "Response:" in best_match else best_match
+                else:
+                    main_response = "I'm sorry, I couldn't find specific information on that. Please contact 1800-GOAID for emergency assistance."
+        except Exception as e:
+            print(f"LLM Error: {e}")
+            main_response = "I am having trouble connecting to my cognitive systems. Please contact GoAid at 1800-GOAID for urgent help."
+
+        # Combine with emergency advice if applicable
+        final_message = emergency_prefix + main_response
+
+        # 5. Update Memory
+        self.memory.save_context({"human_input": user_query}, {"output": final_message})
+        
+        return {
+            "response": final_message,
+            "intent": intent,
+            "is_emergency": is_emergency,
+            "category": retrieved_docs[0].metadata.get("category", "general") if retrieved_docs else "general"
+        }
+
+# Singleton instance
+ai_service = AIService()

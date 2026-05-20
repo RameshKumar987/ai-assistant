@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoAid AI | Emergency Assistant</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body class="dark-theme">
+    <div class="container-fluid h-100 p-0">
+        <!-- Header -->
+        <header class="d-flex align-items-center justify-content-between p-3 glass-nback shadow-lg">
+            <div class="logo d-flex align-items-center">
+                <i class="fas fa-ambulance text-danger fa-2x me-2 animate-pulse"></i>
+                <h1 class="h3 m-0 text-white font-orbitron">GoAid <span class="text-danger">AI</span></h1>
+            </div>
+            <div class="status-indicator d-flex align-items-center">
+                <span class="badge bg-success me-2">System Online</span>
+                <button class="btn btn-outline-light btn-sm" id="clearChat">Clear Chat</button>
+            </div>
+        </header>
+
+        <!-- Chat Container -->
+        <main class="chat-wrapper">
+            <div id="chatMessages" class="chat-messages p-4">
+                <!-- Welcome Message -->
+                <div class="message ai mb-4">
+                    <div class="bubble glass-card p-3 shadow">
+                        <h5 class="text-danger fw-bold"><i class="fas fa-shield-alt"></i> GoAid Emergency Assistant</h5>
+                        <p class="m-0">How can I help you today? I can assist with <strong>Ambulance Booking</strong>, <strong>First Aid</strong>, or <strong>Emergency Guidance</strong>.</p>
+                        <div class="quick-actions mt-3">
+                            <button class="btn btn-sm btn-outline-danger me-2 query-btn" data-query="I need an ambulance urgently">Book Ambulance</button>
+                            <button class="btn btn-sm btn-outline-info me-2 query-btn" data-query="First aid for heart attack">Heart Attack Help</button>
+                            <button class="btn btn-sm btn-outline-warning query-btn" data-query="How to track my ride?">Track Ride</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Input Area -->
+        <footer class="input-area glass-nav p-3">
+            <div class="container d-flex">
+                <button id="voiceBtn" class="btn btn-danger voice-btn me-2 rounded-circle">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <input type="text" id="userInput" class="form-control me-2 chat-input" placeholder="Type your emergency query here...">
+                <button id="sendBtn" class="btn btn-danger send-btn px-4">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap & Custom JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="static/js/app.js"></script>
+</body>
+</html>

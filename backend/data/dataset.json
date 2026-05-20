@@ -1,0 +1,662 @@
+[
+  {
+    "intent": "ambulance_booking",
+    "category": "ambulance",
+    "user_query": "I need an ambulance urgently",
+    "expected_response": "Please share your location. I am dispatching a Basic Life Support (BLS) ambulance immediately."
+  },
+  {
+    "intent": "ambulance_booking",
+    "category": "ambulance",
+    "user_query": "Requesting a cardiac ambulance to MG Road",
+    "expected_response": "Cardiac ambulance (ALS) requested for MG Road. Please stay on the line while we confirm the nearest unit."
+  },
+  {
+    "intent": "ambulance_booking",
+    "category": "ambulance",
+    "user_query": "Can I book an ambulance for tomorrow 10 AM?",
+    "expected_response": "Yes, you can schedule a non-emergency patient transport ambulance. Please provide the pickup and drop-off addresses."
+  },
+  {
+    "intent": "ambulance_booking",
+    "category": "ambulance",
+    "user_query": "How to book an ambulance for a fracture?",
+    "expected_response": "A Basic Life Support (BLS) ambulance is suitable for fractures. Would you like me to book one now?"
+  },
+  {
+    "intent": "ambulance_booking",
+    "category": "ambulance",
+    "user_query": "I need a private ambulance service contact",
+    "expected_response": "GoAid provides 24/7 private ambulance services. You can book directly through this chat or call our helpline."
+  },
+  {
+    "intent": "ambulance_info",
+    "category": "ambulance",
+    "user_query": "What are the different types of ambulances?",
+    "expected_response": "We offer BLS (Basic), ALS (Advanced/Cardiac), Neonatal (for infants), and Patient Transport ambulances."
+  },
+  {
+    "intent": "ambulance_info",
+    "category": "ambulance",
+    "user_query": "Difference between BLS and ALS ambulance?",
+    "expected_response": "BLS is for non-life-threatening transport; ALS (Cardiac) includes paramedics and advanced life support equipment for emergencies."
+  },
+  {
+    "intent": "ambulance_info",
+    "category": "ambulance",
+    "user_query": "Do you have air ambulance service?",
+    "expected_response": "Yes, GoAid provides air ambulance services for long-distance critical transfers. Contact our emergency desk for details."
+  },
+  {
+    "intent": "fare_estimation",
+    "category": "ambulance",
+    "user_query": "How much does an ambulance cost?",
+    "expected_response": "Ambulance fares start from \u20b9500 for BLS and vary based on distance and ambulance type (ALS/ICU)."
+  },
+  {
+    "intent": "eta_query",
+    "category": "ambulance",
+    "user_query": "How long will the ambulance take to reach me?",
+    "expected_response": "The average ETA is 15-20 minutes, depending on your location and traffic conditions."
+  },
+  {
+    "intent": "emergency_escalation",
+    "category": "emergency",
+    "user_query": "Help, my father is having a heart attack",
+    "expected_response": "[EMERGENCY] Please try to keep him calm. An Advanced Life Support (ALS) ambulance is being dispatched to your location now. Keep his head elevated."
+  },
+  {
+    "intent": "emergency_escalation",
+    "category": "emergency",
+    "user_query": "Someone is unconscious after an accident",
+    "expected_response": "[EMERGENCY] Check if they are breathing. Do not move them unless there is immediate danger. An ambulance is on its way."
+  },
+  {
+    "intent": "emergency_escalation",
+    "category": "emergency",
+    "user_query": "Heavy bleeding from a deep cut",
+    "expected_response": "[EMERGENCY] Apply firm pressure to the wound with a clean cloth. An ambulance is being dispatched immediately."
+  },
+  {
+    "intent": "emergency_escalation",
+    "category": "emergency",
+    "user_query": "Signs of a stroke, face is drooping",
+    "expected_response": "[EMERGENCY] This is a critical medical emergency. Note the time symptoms started. An ALS ambulance is on its way."
+  },
+  {
+    "intent": "first_aid",
+    "category": "health",
+    "user_query": "What to do for a minor burn?",
+    "expected_response": "Run cool (not cold) water over the burn for 10-15 minutes. Do not apply ice or butter. Cover loosely with a sterile dressing."
+  },
+  {
+    "intent": "first_aid",
+    "category": "health",
+    "user_query": "How to treat a snake bite?",
+    "expected_response": "Keep the person calm and the bitten limb below heart level. Do not try to suck out the venom. Seek medical help immediately."
+  },
+  {
+    "intent": "first_aid",
+    "category": "health",
+    "user_query": "First aid for choking",
+    "expected_response": "Perform the Heimlich maneuver (abdominal thrusts). Stand behind the person and pull inwards and upwards above the navel."
+  },
+  {
+    "intent": "symptom_check",
+    "category": "health",
+    "user_query": "I have a high fever and headache",
+    "expected_response": "This could be a viral infection. Rest and stay hydrated. If the fever persists above 103\u00b0F or you have a stiff neck, seek medical advice."
+  },
+  {
+    "intent": "symptom_check",
+    "category": "health",
+    "user_query": "Symptoms of food poisoning",
+    "expected_response": "Common symptoms include nausea, vomiting, diarrhea, and stomach cramps. Drink plenty of fluids (ORS)."
+  },
+  {
+    "intent": "payment_query",
+    "category": "faq",
+    "user_query": "Do you accept insurance for ambulance?",
+    "expected_response": "Many insurance providers cover emergency ambulance services. Please check with your provider for reimbursement."
+  },
+  {
+    "intent": "cancellation",
+    "category": "faq",
+    "user_query": "How to cancel my ambulance booking?",
+    "expected_response": "You can cancel through the app or by calling our support. Note that a cancellation fee may apply if the vehicle has been dispatched."
+  },
+  {
+    "intent": "ride_tracking",
+    "category": "faq",
+    "user_query": "Where is my ambulance right now?",
+    "expected_response": "You can track the live location of your ambulance through the tracking link sent to your registered mobile number."
+  },
+  {
+    "intent": "general_query_0",
+    "category": "misc",
+    "user_query": "I need a van for a patient",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'I need a van for a patient', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_1",
+    "category": "misc",
+    "user_query": "How can I get help for an accident?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How can I get help for an accident?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_2",
+    "category": "misc",
+    "user_query": "My child has a high fever",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'My child has a high fever', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_3",
+    "category": "misc",
+    "user_query": "What is the price for a cardiac ambulance?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'What is the price for a cardiac ambulance?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_4",
+    "category": "misc",
+    "user_query": "Ambulance for 5km distance cost?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Ambulance for 5km distance cost?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_5",
+    "category": "misc",
+    "user_query": "Is a doctor available in the ambulance?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Is a doctor available in the ambulance?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_6",
+    "category": "misc",
+    "user_query": "What to do if someone faints?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'What to do if someone faints?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_7",
+    "category": "misc",
+    "user_query": "Chest pain and sweating help",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Chest pain and sweating help', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_8",
+    "category": "misc",
+    "user_query": "I want to track the driver",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'I want to track the driver', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_9",
+    "category": "misc",
+    "user_query": "Can I pay with UPI for the ambulance?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Can I pay with UPI for the ambulance?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_10",
+    "category": "misc",
+    "user_query": "How to book a neonatal ambulance?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How to book a neonatal ambulance?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_11",
+    "category": "misc",
+    "user_query": "Is there an ambulance near Hitech City?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Is there an ambulance near Hitech City?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_12",
+    "category": "misc",
+    "user_query": "Ambulance for elderly transport",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Ambulance for elderly transport', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_13",
+    "category": "misc",
+    "user_query": "Help for a bone fracture",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Help for a bone fracture', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_14",
+    "category": "misc",
+    "user_query": "How to stop nosebleed?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How to stop nosebleed?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_15",
+    "category": "misc",
+    "user_query": "Distance between hospital and my home",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Distance between hospital and my home', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_16",
+    "category": "misc",
+    "user_query": "Can I cancel my ride?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Can I cancel my ride?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_17",
+    "category": "misc",
+    "user_query": "Ambulance booking number?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Ambulance booking number?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_18",
+    "category": "misc",
+    "user_query": "Best hospital recommendations nearby",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Best hospital recommendations nearby', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_19",
+    "category": "misc",
+    "user_query": "Emergency contact for GoAid",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Emergency contact for GoAid', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_20",
+    "category": "misc",
+    "user_query": "How to use an AED?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How to use an AED?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_21",
+    "category": "misc",
+    "user_query": "What is CPR and how to do it?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'What is CPR and how to do it?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_22",
+    "category": "misc",
+    "user_query": "Symptoms of heatstroke",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Symptoms of heatstroke', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_23",
+    "category": "misc",
+    "user_query": "Ambulance for pregnancy delivery",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Ambulance for pregnancy delivery', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_24",
+    "category": "misc",
+    "user_query": "Oxygen cylinder in ambulance available?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Oxygen cylinder in ambulance available?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_25",
+    "category": "misc",
+    "user_query": "How much wait time for an ICU ambulance?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How much wait time for an ICU ambulance?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_26",
+    "category": "misc",
+    "user_query": "Can I ride along with the patient?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Can I ride along with the patient?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_27",
+    "category": "misc",
+    "user_query": "How to report a driver?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How to report a driver?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_28",
+    "category": "misc",
+    "user_query": "GoAid service areas in Delhi",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'GoAid service areas in Delhi', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_29",
+    "category": "misc",
+    "user_query": "Is GoAid available in Mumbai?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Is GoAid available in Mumbai?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_30",
+    "category": "misc",
+    "user_query": "How to treat a bee sting?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How to treat a bee sting?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_31",
+    "category": "misc",
+    "user_query": "Help with an asthma attack",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Help with an asthma attack', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_32",
+    "category": "misc",
+    "user_query": "Severe stomach pain help",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Severe stomach pain help', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_33",
+    "category": "misc",
+    "user_query": "Signs of internal bleeding",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Signs of internal bleeding', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_34",
+    "category": "misc",
+    "user_query": "What to do for a sprained ankle?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'What to do for a sprained ankle?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_35",
+    "category": "misc",
+    "user_query": "Ambulance for psychiatric emergency",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Ambulance for psychiatric emergency', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_36",
+    "category": "misc",
+    "user_query": "Cost of ambulance from Noida to Delhi",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Cost of ambulance from Noida to Delhi', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_37",
+    "category": "misc",
+    "user_query": "How to book an air ambulance to Bangalore?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How to book an air ambulance to Bangalore?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_38",
+    "category": "misc",
+    "user_query": "Emergency response time in Bangalore",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Emergency response time in Bangalore', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_39",
+    "category": "misc",
+    "user_query": "First aid for electrical shock",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'First aid for electrical shock', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_40",
+    "category": "misc",
+    "user_query": "How to handle a diabetic coma?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How to handle a diabetic coma?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_41",
+    "category": "misc",
+    "user_query": "Symptoms of meningitis",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Symptoms of meningitis', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_42",
+    "category": "misc",
+    "user_query": "What to do in case of a seizure?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'What to do in case of a seizure?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_43",
+    "category": "misc",
+    "user_query": "How to clean a deep wound?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How to clean a deep wound?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_44",
+    "category": "misc",
+    "user_query": "Ambulance fare for OLS",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Ambulance fare for OLS', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_45",
+    "category": "misc",
+    "user_query": "Do you have 4x4 ambulances?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Do you have 4x4 ambulances?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_46",
+    "category": "misc",
+    "user_query": "Mobile app link for GoAid",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Mobile app link for GoAid', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_47",
+    "category": "misc",
+    "user_query": "Customer care number for booking",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Customer care number for booking', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_48",
+    "category": "misc",
+    "user_query": "Ambulance for dialysis transport",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Ambulance for dialysis transport', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_49",
+    "category": "misc",
+    "user_query": "How to apply for a refund?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How to apply for a refund?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_50",
+    "category": "misc",
+    "user_query": "Can I pre-book for surgery discharge?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Can I pre-book for surgery discharge?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_51",
+    "category": "misc",
+    "user_query": "What is an ALS ambulance?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'What is an ALS ambulance?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_52",
+    "category": "misc",
+    "user_query": "Is oxygen available in BLS units?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Is oxygen available in BLS units?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_53",
+    "category": "misc",
+    "user_query": "How to help someone with a panic attack?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How to help someone with a panic attack?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_54",
+    "category": "misc",
+    "user_query": "Symptoms of a ruptured appendix",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Symptoms of a ruptured appendix', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_55",
+    "category": "misc",
+    "user_query": "What is the procedure for accident cases?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'What is the procedure for accident cases?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_56",
+    "category": "misc",
+    "user_query": "How to get a medical certificate for transport?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How to get a medical certificate for transport?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_57",
+    "category": "misc",
+    "user_query": "Can I hire a nurse for the journey?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Can I hire a nurse for the journey?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_58",
+    "category": "misc",
+    "user_query": "Does the ambulance follow traffic lights?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Does the ambulance follow traffic lights?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_59",
+    "category": "misc",
+    "user_query": "Average speed of an ambulance",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Average speed of an ambulance', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_60",
+    "category": "misc",
+    "user_query": "How to identify a 'fake' ambulance service?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How to identify a 'fake' ambulance service?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_61",
+    "category": "misc",
+    "user_query": "GoAid insurance tie-ups",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'GoAid insurance tie-ups', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_62",
+    "category": "misc",
+    "user_query": "How to become a GoAid partner?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How to become a GoAid partner?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_63",
+    "category": "misc",
+    "user_query": "Ambulance for multi-patient transport",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Ambulance for multi-patient transport', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_64",
+    "category": "misc",
+    "user_query": "Wait, I accidentally cancelled my ride",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Wait, I accidentally cancelled my ride', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_65",
+    "category": "misc",
+    "user_query": "How long does a refund take?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How long does a refund take?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_66",
+    "category": "misc",
+    "user_query": "Is there a surcharge for late-night booking?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Is there a surcharge for late-night booking?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_67",
+    "category": "misc",
+    "user_query": "How to book for a village area?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How to book for a village area?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_68",
+    "category": "misc",
+    "user_query": "Does GoAid operate during floods?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Does GoAid operate during floods?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_69",
+    "category": "misc",
+    "user_query": "Emergency help for drowning",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Emergency help for drowning', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_70",
+    "category": "misc",
+    "user_query": "Symptoms of a concussion",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Symptoms of a concussion', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_71",
+    "category": "misc",
+    "user_query": "What is the recovery position?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'What is the recovery position?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_72",
+    "category": "misc",
+    "user_query": "How to use a tourniquet?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How to use a tourniquet?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_73",
+    "category": "misc",
+    "user_query": "Is there a stretcher in all ambulances?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Is there a stretcher in all ambulances?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_74",
+    "category": "misc",
+    "user_query": "Can I request a female paramedic?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Can I request a female paramedic?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_75",
+    "category": "misc",
+    "user_query": "How to book a wheelchair-accessible ambulance?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How to book a wheelchair-accessible ambulance?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_76",
+    "category": "misc",
+    "user_query": "Cost per km for long trips",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Cost per km for long trips', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_77",
+    "category": "misc",
+    "user_query": "How to update my pickup location?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How to update my pickup location?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_78",
+    "category": "misc",
+    "user_query": "The driver is not reaching my place",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'The driver is not reaching my place', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_79",
+    "category": "misc",
+    "user_query": "I can't see the tracking map",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'I can't see the tracking map', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_80",
+    "category": "misc",
+    "user_query": "What is the GoAid emergency protocol?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'What is the GoAid emergency protocol?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_81",
+    "category": "misc",
+    "user_query": "How to handle a dog bite?",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'How to handle a dog bite?', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_82",
+    "category": "misc",
+    "user_query": "Symptoms of dehydration",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'Symptoms of dehydration', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "general_query_83",
+    "category": "misc",
+    "user_query": "First aid for a broken arm",
+    "expected_response": "Thank you for reaching out to GoAid. For specific assistance regarding 'First aid for a broken arm', please contact our dispatcher or view the help section."
+  },
+  {
+    "intent": "ambulance_booking",
+    "category": "ambulance",
+    "user_query": "I need an ambulance urgently",
+    "expected_response": "Please share your location. I am dispatching a Basic Life Support (BLS) ambulance immediately."
+  },
+  {
+    "intent": "ambulance_booking",
+    "category": "ambulance",
+    "user_query": "I need an ambulance urgently",
+    "expected_response": "Please share your location. I am dispatching a Basic Life Support (BLS) ambulance immediately."
+  },
+  {
+    "intent": "ambulance_booking",
+    "category": "ambulance",
+    "user_query": "I need an ambulance urgently",
+    "expected_response": "Please share your location. I am dispatching a Basic Life Support (BLS) ambulance immediately."
+  },
+  {
+    "intent": "ambulance_booking",
+    "category": "ambulance",
+    "user_query": "I need an ambulance urgently",
+    "expected_response": "Please share your location. I am dispatching a Basic Life Support (BLS) ambulance immediately."
+  }
+]
