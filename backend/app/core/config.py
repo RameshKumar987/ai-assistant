@@ -8,7 +8,7 @@ class Config:
     API_VERSION = "1.0.0"
     
     HUGGINGFACE_API_TOKEN = os.getenv("HUGGINGFACE_API_TOKEN")
-    # add groq api key
+    GROQ_API_KEY = os.getenv("GROQ_API_KEY", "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")
     MODEL_NAME = os.getenv("MODEL_NAME", "llama-3.1-8b-instant")
     EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
     
