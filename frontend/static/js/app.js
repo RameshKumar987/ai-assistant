@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const clearChat = document.getElementById('clearChat');
     const queryButtons = document.querySelectorAll('.query-btn');
 
-    const API_URL = 'http://localhost:8000/chat';
+    const API_URL = 'http://ec2-43-204-198-156.ap-south-1.compute.amazonaws.com:8000/chat';
 
     // Add message to UI
     const addMessage = (text, sender, isEmergency = false) => {
@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     chatMessages.scrollTop = chatMessages.scrollHeight;
 
                     try {
-                        const response = await fetch('http://localhost:8000/api/v1/voice-chat', {
+                        const response = await fetch('http://ec2-43-204-198-156.ap-south-1.compute.amazonaws.com:8000/api/v1/voice-chat', {
                             method: 'POST',
                             body: formData
                         });
